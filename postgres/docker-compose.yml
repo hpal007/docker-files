@@ -1,0 +1,32 @@
+
+# docker run --name postgres-container \
+#   -e POSTGRES_USER=postgres \
+#   -e POSTGRES_PASSWORD=postgres \
+#   -e POSTGRES_DB=postgres \
+#   -p 5432:5432 \
+#   -v /path/to/your/local/data:/var/lib/postgresql/data \
+#   -d postgres:latest
+
+
+# docker run --name postgres-container \
+#   -e POSTGRES_PASSWORD=postgres \
+#   -p 5432:5432 \
+#   -v /path/to/your/local/data:/var/lib/postgresql/data \
+#   -d postgres:latest
+
+services:
+  db:
+    container_name: postgres
+    image: postgres:18-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+    ports:
+      - '5432:5432'
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:   # not required if using local path or it is not being used by other services as it defaults to local anyway.
+  db:
+    driver: local
